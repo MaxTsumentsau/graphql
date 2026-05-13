@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg_graphql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qwerty
+      POSTGRES_DB: graphql_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - /var/lib/postgresql/data

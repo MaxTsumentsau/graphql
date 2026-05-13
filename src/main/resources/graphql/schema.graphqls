@@ -1,0 +1,75 @@
+type Category {
+    id: ID!
+    title: String!
+}
+
+type Product {
+    id: ID!
+    name: String!
+    price: Float
+    category: Category
+    reviews: [Review!]
+}
+
+type Review {
+    id: ID!
+    author: String
+    text: String!
+    rating: Int
+    product: Product
+}
+
+type Query {
+    productById(id: ID!): Product
+    products: [Product!]!
+
+    categoryById(id: ID!): Category
+    categories: [Category!]!
+
+    reviewById(id: ID!): Review
+    reviews: [Review!]!
+    reviewsByProduct(productId: ID!): [Review!]!
+}
+
+type Mutation {
+    createProduct(input: ProductCreateDto!): Product
+    createCategory(title: String!): Category
+    createReview(input: ReviewCreateDto!): Review
+
+    updateProduct(id: ID!, input: ProductUpdateDto!): Product
+    updateCategory(id: ID!, input: CategoryUpdateDto!): Category
+    updateReview(id: ID!, input: ReviewUpdateDto!): Review
+
+    deleteProduct(id: ID!): Boolean
+    deleteCategory(id: ID!): Boolean
+    deleteReview(id: ID!): Boolean
+}
+
+input ReviewCreateDto {
+    productId: ID!
+    author: String
+    text: String!
+    rating: Int
+}
+
+input ReviewUpdateDto {
+    author: String
+    text: String
+    rating: Int
+}
+
+input ProductUpdateDto {
+    name: String
+    price: Float
+    categoryId: ID
+}
+
+input ProductCreateDto {
+    name: String!
+    price: Float!
+    categoryId: ID
+}
+
+input CategoryUpdateDto {
+    title: String
+}
