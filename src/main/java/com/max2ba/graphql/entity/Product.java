@@ -14,16 +14,20 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.util.List;
 
-@Entity
-@Table(name = "products")
 @Data
+@Entity
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@Table(name = "products")
+@ToString(exclude = {"category", "reviews"})
+@EqualsAndHashCode(exclude = {"category", "reviews"})
 public class Product {
 
     @Id
